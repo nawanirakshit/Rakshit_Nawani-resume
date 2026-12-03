@@ -2,7 +2,7 @@
 
 Previously, the resume was built using Overleaf. Since Overleaf now requires a paid plan, the project has been pulled locally and the required LaTeX SDKs have been installed to build the resume and cover letter offline.
 
-The codebase has been updated to support local builds using XeLaTeX. All build output (PDFs and intermediate files) is written to `build/` so the project root stays clean — see [Build Output](#build-output) below.
+The codebase has been updated to support local builds using LuaLaTeX (XeLaTeX also works, but its PDFs make hyphens extract as U+2011 non-breaking hyphens, which can break ATS keyword matching such as "full-stack"). All build output (PDFs and intermediate files) is written to `build/` so the project root stays clean — see [Build Output](#build-output) below.
 
 ## Project Structure
 
@@ -29,13 +29,13 @@ The codebase has been updated to support local builds using XeLaTeX. All build o
 
 ## How to Create/Update a Resume
 
-1. Build the resume PDF using XeLaTeX, writing output to `build/resume/`:
+1. Build the resume PDF using LuaLaTeX, writing output to `build/resume/`:
    ```bash
-   xelatex -output-directory=build/resume resume.tex
+   lualatex -output-directory=build/resume resume.tex
    ```
 2. (Optional) To generate the PDF with a custom output file name, use `-jobname`:
    ```bash
-   xelatex -output-directory=build/resume -jobname=File_Name resume.tex
+   lualatex -output-directory=build/resume -jobname=File_Name resume.tex
    ```
    Replace `File_Name` with the desired name for the generated PDF output.
 3. (Optional) To clean previous build artifacts before rebuilding:
@@ -56,11 +56,11 @@ The cover letter uses the same `russell` class and personal info block as the re
 2. Edit the letter body in [cv/coverletter_body.tex](cv/coverletter_body.tex), inside the `cvletter` environment.
 3. Build the PDF, writing output to `build/coverletter/`:
    ```bash
-   xelatex -output-directory=build/coverletter coverletter.tex
+   lualatex -output-directory=build/coverletter coverletter.tex
    ```
 4. (Optional) Custom output file name, per application:
    ```bash
-   xelatex -output-directory=build/coverletter -jobname=CoverLetter_CompanyName coverletter.tex
+   lualatex -output-directory=build/coverletter -jobname=CoverLetter_CompanyName coverletter.tex
    ```
 
 The generated PDF will be available at `build/coverletter/coverletter.pdf` (or `build/coverletter/CoverLetter_CompanyName.pdf` if a custom jobname was used).

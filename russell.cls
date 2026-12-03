@@ -40,6 +40,7 @@
 \RequirePackage{xcolor}
 % use \ifxetex-\else-\fi statement
 \RequirePackage{ifxetex}
+\RequirePackage{iftex}
 % use \if-\then-\else statement
 \RequirePackage{xifthen}
 % use a toolbox of programming tools
@@ -53,6 +54,18 @@
 % manage math fonts
 \RequirePackage{unicode-math}
 % use icons from font-awesome
+\ifluatex
+  % Icons are decoration: drop the glyph-name text (e.g. "Envelope",
+  % "Github-square") that LuaTeX would otherwise put in the PDF's text layer
+  \directlua{
+    luatexbase.add_to_callback("luaotfload.patch_font", function(tfmdata)
+      local n = (tfmdata.psname or tfmdata.name or "")
+      if n:find("FontAwesome") then
+        for _, c in pairs(tfmdata.characters or {}) do c.tounicode = nil end
+      end
+    end, "russell.notext.icons")
+  }
+\fi
 \RequirePackage{fontawesome5}
 \RequirePackage{roboto}
 \RequirePackage[default,opentype]{sourcesanspro}
@@ -470,11 +483,14 @@
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
           \href{http://\@homepage}{\faHome\acvHeaderIconSep\@homepage}%
         }%
+      % Contact details on the first line, profile links on the second
+      \\[\acvHeaderAfterAddressSkip]%
+      \setbool{isstart}{true}%
       \ifthenelse{\isundefined{\@github}}%
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://github.com/\@github}{\faGithubSquare\acvHeaderIconSep\@github}%
+          \href{https://github.com/\@github}{\faGithubSquare\acvHeaderIconSep github.com/\@github}%
         }%
       \ifthenelse{\isundefined{\@gitlab}}%
         {}%
@@ -488,17 +504,17 @@
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
           \href{https://bitbucket.com/\@bitbucket}{\faBitbucket\acvHeaderIconSep\@bitbucket}%
         }%
-      \ifthenelse{\isundefined{\@stackoverflowid}}%
-        {}%
-        {%
-          \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://stackoverflow.com/users/\@stackoverflowid}{\faStackOverflow\acvHeaderIconSep\@stackoverflowname}%
-        }%
       \ifthenelse{\isundefined{\@linkedin}}%
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://www.linkedin.com/in/\@linkedin}{\faLinkedin\acvHeaderIconSep\@linkedin}%
+          \href{https://www.linkedin.com/in/\@linkedin}{\faLinkedin\acvHeaderIconSep linkedin.com/in/\@linkedin}%
+        }%
+      \ifthenelse{\isundefined{\@stackoverflowid}}%
+        {}%
+        {%
+          \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
+          \href{https://stackoverflow.com/users/\@stackoverflowid}{\faStackOverflow\acvHeaderIconSep stackoverflow.com/u/\@stackoverflowid}%
         }%
       \ifthenelse{\isundefined{\@orcid}}%
         {}%
